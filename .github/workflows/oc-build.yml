@@ -59,7 +59,7 @@ jobs:
           curl -L --retry 3 -o clang.tgz "${{ inputs.clang_url }}"
           tar -xzf clang.tgz -C "$HOME/clang"
           rm clang.tgz
-          CLANG_BIN="$(dirname "$(find "$HOME/clang" -name clang -type f -path '*/bin/*' | head -n1)")"
+          CLANG_BIN="$HOME/clang/bin"
           echo "CLANG_BIN=$CLANG_BIN" >> "$GITHUB_ENV"
           "$CLANG_BIN/clang" --version | head -n1
 
