@@ -1,0 +1,125 @@
+name: Build d2s OC kernel
+
+# Put this file in your fork of Lordify97/FreeRunnerKernel (branch lineage-24.0)
+# at:  .github/workflows/oc-build.yml
+# Then: Actions tab -> "Build d2s OC kernel" -> Run workflow
+
+on:
+  workflow_dispatch:
+    inputs:
+      prime_max:
+        description: "Prime (M4, cpu6-7) max kHz. 2730000=stock, 2808000, 2912000, 3016000"
+        default: "2912000"
+        required: true
+      mid_max:
+        description: "Mid (A75, cpu4-5) max kHz. 2314000=kernel default, 2400000=stock"
+        default: "2400000"
+        required: true
+      little_max:
+        description: "Little (A55, cpu0-3) max kHz. 1950000=stock, 2002000, 2106000"
+        default: "1950000"
+        required: true
+      nethunter:
+        description: "Merge nethunter.config (your current zip is a NetHunter build)"
+        type: boolean
+        default: true
+      clang_url:
+        description: "Clang tarball (default: ZyC clang 23.0.0git, same family as your current kernel)"
+        default: "https://github.com/ZyCromerZ/Clang/releases/download/23.0.0git-20260130-release/Clang-23.0.0git-20260130.tar.gz"
+        required: true
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Validate inputs
+        run: |
+          case "${{ inputs.prime_max }}"  in 2730000|2808000|2912000|3016000) ;; *) echo "bad prime_max";  exit 1;; esac
+          case "${{ inputs.mid_max }}"    in 2314000|2400000) ;; *) echo "bad mid_max";    exit 1;; esac
+          case "${{ inputs.little_max }}" in 1950000|2002000|2106000) ;; *) echo "bad little_max"; exit 1;; esac
+
+      - name: Checkout (with KazeSU submodule)
+        uses: actions/checkout@v4
+        with:
+          submodules: recursive
+          fetch-depth: 1
+
+      - name: Unshallow KazeSU (so its version string is computed correctly)
+        run: git -C KernelSU fetch --unshallow --tags || true
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq bc bison flex libssl-dev libelf-dev cpio zip lz4 xz-utils python3 ccache
+
+      - name: Download clang
+        run: |
+          mkdir -p "$HOME/clang"
+          curl -L --retry 3 -o clang.tgz "${{ inputs.clang_url }}"
+          tar -xzf clang.tgz -C "$HOME/clang"
+          rm clang.tgz
+          CLANG_BIN="$(dirname "$(find "$HOME/clang" -name clang -type f -path '*/bin/*' | head -n1)")"
+          echo "CLANG_BIN=$CLANG_BIN" >> "$GITHUB_ENV"
+          "$CLANG_BIN/clang" --version | head -n1
+
+      - name: Write OC config fragment
+        run: |
+          cat > oc.config <<EOF
+          CONFIG_MAX_FREQ_PRIME=${{ inputs.prime_max }}
+          CONFIG_MAX_FREQ_BIG=${{ inputs.mid_max }}
+          CONFIG_MAX_FREQ_LITTLE=${{ inputs.little_max }}
+          EOF
+          sed -i 's/^[[:space:]]*//' oc.config
+          cat oc.config
+
+      - name: Configure
+        run: |
+          export PATH="$CLANG_BIN:$PATH" ARCH=arm64 SUBARCH=arm64
+          make O=out exynos9820-d2s_defconfig LLVM=1
+          FRAGS=""
+          if [ "${{ inputs.nethunter }}" = "true" ]; then FRAGS="arch/arm64/configs/nethunter.config"; fi
+          scripts/kconfig/merge_config.sh -O out out/.config $FRAGS oc.config > merge.log 2>&1 || true
+          make O=out olddefconfig LLVM=1
+          echo "---- final OC-related config ----"
+          grep -E "ARM_MODCLOCK|MAX_FREQ|CONFIG_KSU=|CONFIG_KSU_SUSFS=|LOCALVERSION=" out/.config
+          # fail fast if the OC values did not stick
+          grep -q "CONFIG_MAX_FREQ_PRIME=${{ inputs.prime_max }}" out/.config
+          grep -q "CONFIG_MAX_FREQ_BIG=${{ inputs.mid_max }}" out/.config
+          grep -q "CONFIG_MAX_FREQ_LITTLE=${{ inputs.little_max }}" out/.config
+
+      - name: Build
+        run: |
+          export PATH="$CLANG_BIN:$PATH" ARCH=arm64 SUBARCH=arm64
+          export KBUILD_BUILD_USER=builder KBUILD_BUILD_HOST=github
+          set -o pipefail
+          make O=out -j"$(nproc)" LLVM=1 2>&1 | tee build.log
+          test -f out/arch/arm64/boot/Image
+
+      - name: Package
+        run: |
+          VER="$(grep CONFIG_LOCALVERSION= out/.config | sed 's/.*FrEeRuNnErKeRnEl-//; s/ .*//; s/"//g')"
+          NAME="FrEeRuNnErKeRnEl-d2s-${VER}-OC-p${{ inputs.prime_max }}-m${{ inputs.mid_max }}"
+          mkdir -p dist
+          cp out/arch/arm64/boot/Image "dist/Image"
+          git clone --depth 1 https://github.com/LeDrew2017/Anykernel.git AnyKernel
+          cp out/arch/arm64/boot/Image AnyKernel/Image
+          sed -i 's/^device.name1=.*/device.name1=d2s/' AnyKernel/anykernel.sh
+          (cd AnyKernel && zip -r9 "../dist/${NAME}-Anykernel3.zip" . -x ".git*" "README.md*")
+          cp out/.config dist/config.used
+          ls -lh dist
+
+      - name: Upload kernel
+        uses: actions/upload-artifact@v4
+        with:
+          name: kernel-d2s-OC
+          path: dist/*
+
+      - name: Upload build log
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: build-log
+          path: |
+            build.log
+            merge.log
