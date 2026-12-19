@@ -9,7 +9,7 @@ on:
     inputs:
       prime_max:
         description: "Prime (M4, cpu6-7) max kHz. 2730000=stock, 2808000, 2912000, 3016000"
-        default: "2912000"
+        default: "3016000"
         required: true
       mid_max:
         description: "Mid (A75, cpu4-5) max kHz. 2314000=kernel default, 2400000=stock"
@@ -19,6 +19,21 @@ on:
         description: "Little (A55, cpu0-3) max kHz. 1950000=stock, 2002000, 2106000"
         default: "1950000"
         required: true
+      gpu_max:
+        description: "GPU max kHz (stock 754000). Needs gpu-oc.patch in the repo root. none = no GPU OC"
+        type: choice
+        default: "858000"
+        options:
+          - none
+          - "806000"
+          - "858000"
+          - "910000"
+          - "962000"
+          - "1014000"
+          - "1066000"
+          - "1092000"
+          - "1118000"
+          - "1144000"
       nethunter:
         description: "Merge nethunter.config (your current zip is a NetHunter build)"
         type: boolean
@@ -48,6 +63,14 @@ jobs:
       - name: Unshallow KazeSU (so its version string is computed correctly)
         run: git -C KernelSU fetch --unshallow --tags || true
 
+      - name: Apply GPU overclock patch
+        if: ${{ inputs.gpu_max != 'none' }}
+        run: |
+          test -f gpu-oc.patch || { echo "gpu-oc.patch is missing from the repo root"; exit 1; }
+          git apply --whitespace=nowarn gpu-oc.patch
+          python3 gpu-oc/select_gpu_max.py ${{ inputs.gpu_max }}
+          cat drivers/soc/samsung/cal-if/g3d_dvfs_table.h
+
       - name: Install build dependencies
         run: |
           sudo apt-get update -qq
@@ -60,8 +83,10 @@ jobs:
           tar -xzf clang.tgz -C "$HOME/clang"
           rm clang.tgz
           CLANG_BIN="$HOME/clang/bin"
+          test -x "$CLANG_BIN/clang" && test -x "$CLANG_BIN/ld.lld"
           echo "CLANG_BIN=$CLANG_BIN" >> "$GITHUB_ENV"
-          "$CLANG_BIN/clang" --version | head -n1
+          "$CLANG_BIN/clang" --version
+          "$CLANG_BIN/ld.lld" --version
 
       - name: Write OC config fragment
         run: |
@@ -99,7 +124,7 @@ jobs:
       - name: Package
         run: |
           VER="$(grep CONFIG_LOCALVERSION= out/.config | sed 's/.*FrEeRuNnErKeRnEl-//; s/ .*//; s/"//g')"
-          NAME="FrEeRuNnErKeRnEl-d2s-${VER}-OC-p${{ inputs.prime_max }}-m${{ inputs.mid_max }}"
+          NAME="FrEeRuNnErKeRnEl-d2s-${VER}-OC-p${{ inputs.prime_max }}-m${{ inputs.mid_max }}-g${{ inputs.gpu_max }}"
           mkdir -p dist
           cp out/arch/arm64/boot/Image "dist/Image"
           git clone --depth 1 https://github.com/LeDrew2017/Anykernel.git AnyKernel
