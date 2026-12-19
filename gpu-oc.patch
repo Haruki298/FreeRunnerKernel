@@ -1,0 +1,1587 @@
+diff --git a/arch/arm64/boot/dts/exynos/exynos9820-mali_common.dtsi b/arch/arm64/boot/dts/exynos/exynos9820-mali_common.dtsi
+index 5f7dd04cc..dfbf8af9c 100644
+--- a/arch/arm64/boot/dts/exynos/exynos9820-mali_common.dtsi
++++ b/arch/arm64/boot/dts/exynos/exynos9820-mali_common.dtsi
+@@ -24,23 +24,36 @@
+         #cooling-cells = <2>; /* min followed by max */
+ 		governor = "interactive";
+ 		interactive_info = <260000 94 0>;
+-		gpu_dvfs_table_size = <9 8>; /*<row col>*/
++		gpu_dvfs_table_size = <21 8>; /*<row col>*/
+ 		/*  8 columns      freq  down   up  stay  mif    little  middle   big  */
+-		gpu_dvfs_table = <  702000    78  100   9  2093000 1456000       0 1820000
+-		                    650000    78   98   5  2093000 1456000       0 2080000
+-		                    572000    78   98   5  1794000       0       0       0
+-		                    433000    78   95   1  1352000       0       0       0
+-		                    377000    78   90   1  1352000       0       0       0
+-		                    325000    78   85   1  1014000       0       0       0
+-		                    260000    78   85   1   676000       0       0       0
+-		                    200000    78   85   1   676000       0       0       0
+-		                    156000     0   85   1   676000       0       0       0 >;
++		gpu_dvfs_table = <
++	 1144000    85   99   8  2093000  1456000        0  1820000
++	 1118000    85   98   8  2093000  1456000        0  1820000
++	 1092000    83   96   8  2093000  1456000        0  1820000
++	 1066000    81   94   8  2093000  1456000        0  1820000
++	 1014000    79   92   8  2093000  1456000        0  1820000
++	  962000    77   90   8  2093000  1456000        0  1820000
++	  910000    75   88   8  2093000  1456000        0  1820000
++	  858000    72   86   8  2093000  1456000        0  1820000
++	  806000    70   84   8  2093000  1456000        0  1820000
++	  754000    68   82   7  2093000  1456000        0  1820000
++	  702000    66   80   7  2093000  1456000        0  1820000
++	  676000    64   78   6  2093000  1456000        0  2080000
++	  650000    62   76   6  2093000  1456000        0  2080000
++	  598000    60   74   5  2093000  1456000        0  2080000
++	  572000    58   72   5  1794000        0        0        0
++	  433000    50   70   3  1352000        0        0        0
++	  377000    48   68   3  1352000        0        0        0
++	  325000    46   66   3  1014000        0        0        0
++	  260000    42   62   2   676000        0        0        0
++	  200000    38   58   2   676000        0        0        0
++	  156000    34   54   2   676000        0        0        0 >;
+ 		gpu_sustainable_info = <433000 95 949000 1690000 520000>;
+ 		gpu_pmqos_cpu_cluster_num = <3>;
+ 		gpu_pmu_status_reg_offset = <0x2104>;
+ 		gpu_pmu_status_local_pwr_mask = <0x1>; /*0x1 << 0*/
+-		gpu_max_clock = <702000>;
+-		gpu_max_clock_limit = <702000>;
++		gpu_max_clock = <1144000>;
++		gpu_max_clock_limit = <1144000>;
+ 		gpu_min_clock = <156000>;
+ 		gpu_dvfs_start_clock = <260000>;
+ 		gpu_dvfs_bl_config_clock = <156000>;
+diff --git a/arch/arm64/boot/dts/samsung/exynos9820-mali.dtsi b/arch/arm64/boot/dts/samsung/exynos9820-mali.dtsi
+index 79be90682..b975a4ba0 100644
+--- a/arch/arm64/boot/dts/samsung/exynos9820-mali.dtsi
++++ b/arch/arm64/boot/dts/samsung/exynos9820-mali.dtsi
+@@ -11,19 +11,32 @@
+ 
+ &mali {
+ 	interactive_info = <260000 94 0>;
+-	gpu_dvfs_table_size = <9 8>; /*<row col>*/
++	gpu_dvfs_table_size = <21 8>; /*<row col>*/
+ 	/*  8 columns      freq  down   up  stay  mif    little  middle   big  */
+-	gpu_dvfs_table = <  702000    78  100   9  2093000 1456000       0 1820000
+-		                650000    78   98   5  2093000 1456000       0 2080000
+-		                572000    78   98   5  1794000       0       0       0
+-		                433000    78   95   1  1352000       0       0       0
+-		                377000    78   90   1  1352000       0       0       0
+-		                325000    78   85   1  1014000       0       0       0
+-		                260000    78   85   1   676000       0       0       0
+-		                200000    78   85   1   676000       0       0       0
+-		                156000     0   85   1   676000       0       0       0 >;
+-	gpu_max_clock = <702000>;
+-	gpu_max_clock_limit = <702000>;
++	gpu_dvfs_table = <
++	 1144000    85   99   8  2093000  1456000        0  1820000
++	 1118000    85   98   8  2093000  1456000        0  1820000
++	 1092000    83   96   8  2093000  1456000        0  1820000
++	 1066000    81   94   8  2093000  1456000        0  1820000
++	 1014000    79   92   8  2093000  1456000        0  1820000
++	  962000    77   90   8  2093000  1456000        0  1820000
++	  910000    75   88   8  2093000  1456000        0  1820000
++	  858000    72   86   8  2093000  1456000        0  1820000
++	  806000    70   84   8  2093000  1456000        0  1820000
++	  754000    68   82   7  2093000  1456000        0  1820000
++	  702000    66   80   7  2093000  1456000        0  1820000
++	  676000    64   78   6  2093000  1456000        0  2080000
++	  650000    62   76   6  2093000  1456000        0  2080000
++	  598000    60   74   5  2093000  1456000        0  2080000
++	  572000    58   72   5  1794000        0        0        0
++	  433000    50   70   3  1352000        0        0        0
++	  377000    48   68   3  1352000        0        0        0
++	  325000    46   66   3  1014000        0        0        0
++	  260000    42   62   2   676000        0        0        0
++	  200000    38   58   2   676000        0        0        0
++	  156000    34   54   2   676000        0        0        0 >;
++	gpu_max_clock = <1144000>;
++	gpu_max_clock_limit = <1144000>;
+ 	gpu_min_clock = <156000>;
+ 	gpu_dvfs_start_clock = <260000>;
+ 	gpu_dvfs_bl_config_clock = <156000>;
+diff --git a/arch/arm64/boot/dts/samsung/exynos9820-mali_rev2.dtsi b/arch/arm64/boot/dts/samsung/exynos9820-mali_rev2.dtsi
+index 69f5d4c68..b975a4ba0 100644
+--- a/arch/arm64/boot/dts/samsung/exynos9820-mali_rev2.dtsi
++++ b/arch/arm64/boot/dts/samsung/exynos9820-mali_rev2.dtsi
+@@ -11,19 +11,32 @@
+ 
+ &mali {
+ 	interactive_info = <260000 94 0>;
+-	gpu_dvfs_table_size = <9 8>; /*<row col>*/
++	gpu_dvfs_table_size = <21 8>; /*<row col>*/
+ 	/*  8 columns      freq  down   up  stay  mif    little  middle   big  */
+-	gpu_dvfs_table = <  754000    78  100   9  2093000 1456000       0 1820000
+-		                650000    78   98   5  2093000 1456000       0 2080000
+-		                572000    78   98   5  1794000       0       0       0
+-		                433000    78   95   1  1352000       0       0       0
+-		                377000    78   90   1  1352000       0       0       0
+-		                325000    78   85   1  1014000       0       0       0
+-		                260000    78   85   1   676000       0       0       0
+-		                200000    78   85   1   676000       0       0       0
+-		                156000     0   85   1   676000       0       0       0 >;
+-	gpu_max_clock = <754000>;
+-	gpu_max_clock_limit = <754000>;
++	gpu_dvfs_table = <
++	 1144000    85   99   8  2093000  1456000        0  1820000
++	 1118000    85   98   8  2093000  1456000        0  1820000
++	 1092000    83   96   8  2093000  1456000        0  1820000
++	 1066000    81   94   8  2093000  1456000        0  1820000
++	 1014000    79   92   8  2093000  1456000        0  1820000
++	  962000    77   90   8  2093000  1456000        0  1820000
++	  910000    75   88   8  2093000  1456000        0  1820000
++	  858000    72   86   8  2093000  1456000        0  1820000
++	  806000    70   84   8  2093000  1456000        0  1820000
++	  754000    68   82   7  2093000  1456000        0  1820000
++	  702000    66   80   7  2093000  1456000        0  1820000
++	  676000    64   78   6  2093000  1456000        0  2080000
++	  650000    62   76   6  2093000  1456000        0  2080000
++	  598000    60   74   5  2093000  1456000        0  2080000
++	  572000    58   72   5  1794000        0        0        0
++	  433000    50   70   3  1352000        0        0        0
++	  377000    48   68   3  1352000        0        0        0
++	  325000    46   66   3  1014000        0        0        0
++	  260000    42   62   2   676000        0        0        0
++	  200000    38   58   2   676000        0        0        0
++	  156000    34   54   2   676000        0        0        0 >;
++	gpu_max_clock = <1144000>;
++	gpu_max_clock_limit = <1144000>;
+ 	gpu_min_clock = <156000>;
+ 	gpu_dvfs_start_clock = <260000>;
+ 	gpu_dvfs_bl_config_clock = <156000>;
+diff --git a/drivers/soc/samsung/cal-if/cal-if.c b/drivers/soc/samsung/cal-if/cal-if.c
+index 011336418..c3833c1dd 100644
+--- a/drivers/soc/samsung/cal-if/cal-if.c
++++ b/drivers/soc/samsung/cal-if/cal-if.c
+@@ -15,6 +15,7 @@
+ #include "ra.h"
+ #include "acpm_dvfs.h"
+ #include "fvmap.h"
++#include "gpu_dvfs_overrides.h"
+ #include "asv.h"
+ 
+ #include "pmucal_system.h"
+@@ -29,6 +30,17 @@
+ 
+ static DEFINE_SPINLOCK(pmucal_cpu_lock);
+ 
++static bool cal_is_gpu_dvfs_id(unsigned int id)
++{
++	struct vclk *vclk;
++
++	vclk = cmucal_get_node(id);
++	if (!vclk || !vclk->name)
++		return false;
++
++	return !strcmp(vclk->name, "dvfs_g3d");
++}
++
+ unsigned int cal_clk_is_enabled(unsigned int id)
+ {
+ 	return 0;
+@@ -36,7 +48,21 @@ unsigned int cal_clk_is_enabled(unsigned int id)
+ 
+ unsigned long cal_dfs_get_max_freq(unsigned int id)
+ {
+-	return vclk_get_max_freq(id);
++	struct vclk *vclk;
++	unsigned long highest_override;
++
++	if (!cal_is_gpu_dvfs_id(id))
++		return vclk_get_max_freq(id);
++
++	if (!gpu_dvfs_has_overrides())
++		return vclk_get_max_freq(id);
++
++	highest_override = gpu_dvfs_override_highest_rate();
++	vclk = cmucal_get_node(id);
++	if (vclk && vclk->lut && highest_override > vclk->max_freq)
++		vclk->max_freq = highest_override;
++
++	return highest_override ? highest_override : vclk_get_max_freq(id);
+ }
+ 
+ unsigned long cal_dfs_get_min_freq(unsigned int id)
+@@ -58,19 +84,28 @@ int cal_dfs_set_rate(unsigned int id, unsigned long rate)
+ {
+ 	struct vclk *vclk;
+ 	int ret;
++	bool use_hiu = false;
++	bool force_vclk = false;
++
++	force_vclk = IS_ACPM_VCLK(id) && cal_is_gpu_dvfs_id(id);
+ 
+-	if (IS_ACPM_VCLK(id)) {
+-		if (cal_check_hiu_dvfs_id && cal_check_hiu_dvfs_id(id))
++	if (IS_ACPM_VCLK(id) && !force_vclk) {
++		use_hiu = cal_check_hiu_dvfs_id && cal_check_hiu_dvfs_id(id);
++		if (use_hiu) {
+ 			ret = exynos_hiu_set_freq(id, rate);
+-		else
++		} else {
+ 			ret = exynos_acpm_set_rate(GET_IDX(id), rate);
++		}
+ 		if (!ret) {
+ 			vclk = cmucal_get_node(id);
+-			if (vclk)
++			if (vclk) {
+ 				vclk->vrate = (unsigned int)rate;
++			}
+ 		}
+ 	} else {
+ 		ret = vclk_set_rate(id, rate);
++		if (cal_is_gpu_dvfs_id(id))
++			ret = exynos_acpm_set_rate(GET_IDX(id), rate);
+ 	}
+ 
+ 	return ret;
+@@ -118,9 +153,69 @@ unsigned long cal_dfs_get_rate(unsigned int id)
+ int cal_dfs_get_rate_table(unsigned int id, unsigned long *table)
+ {
+ 	int ret;
++	struct vclk *vclk;
++	size_t override_idx;
++
++	if (!table) {
++		return -EINVAL;
++	}
+ 
+ 	ret = vclk_get_rate_table(id, table);
+ 
++	if (!cal_is_gpu_dvfs_id(id) || ret <= 0 || !gpu_dvfs_has_overrides())
++		return ret;
++
++	vclk = cmucal_get_node(id);
++	if (!vclk || !vclk->lut) {
++		return ret;
++	}
++
++	if (ret > vclk->num_rates) {
++		ret = vclk->num_rates;
++	}
++
++	for (override_idx = 0; override_idx < gpu_dvfs_override_count(); override_idx++) {
++		const struct gpu_dvfs_override_entry *entry;
++		bool found = false;
++		int insert_idx = vclk->num_rates;
++		int idx;
++
++		entry = gpu_dvfs_override_get(override_idx);
++		if (!entry) {
++			continue;
++		}
++
++		for (idx = 0; idx < ret; idx++) {
++			if (table[idx] == entry->rate_khz) {
++				found = true;
++				break;
++			}
++		}
++		if (found) {
++			continue;
++		}
++
++		for (idx = 0; idx < vclk->num_rates; idx++) {
++			if (vclk->lut[idx].rate == entry->rate_khz) {
++				insert_idx = idx;
++				break;
++			}
++			if (insert_idx == vclk->num_rates && vclk->lut[idx].rate < entry->rate_khz)
++				insert_idx = idx;
++		}
++
++		if (insert_idx > ret)
++			insert_idx = ret;
++
++		if (ret < vclk->num_rates) {
++			for (idx = ret; idx > insert_idx; idx--)
++				table[idx] = table[idx - 1];
++			ret++;
++		}
++
++		table[insert_idx] = entry->rate_khz;
++	}
++
+ 	return ret;
+ }
+ 
+@@ -339,7 +434,100 @@ extern int cal_is_lastcore_detecting(unsigned int cpu)
+ 
+ int cal_dfs_get_asv_table(unsigned int id, unsigned int *table)
+ {
+-	return fvmap_get_voltage_table(id, table);
++	int entries;
++	struct vclk *vclk;
++	size_t override_count = 0;
++	size_t override_idx;
++	struct gpu_override_plan {
++		const struct gpu_dvfs_override_entry *entry;
++		int index;
++	} *plans = NULL;
++
++	entries = fvmap_get_voltage_table(id, table);
++
++	if (!cal_is_gpu_dvfs_id(id) || entries <= 0 || !gpu_dvfs_has_overrides())
++		return entries;
++
++	vclk = cmucal_get_node(id);
++	if (!vclk || !vclk->lut)
++		return entries;
++
++	if (entries > vclk->num_rates)
++		entries = vclk->num_rates;
++
++	override_count = gpu_dvfs_override_count();
++	plans = kcalloc(override_count, sizeof(*plans), GFP_KERNEL);
++
++	if (!plans)
++		return entries;
++
++	for (override_idx = 0; override_idx < override_count; override_idx++) {
++		const struct gpu_dvfs_override_entry *entry;
++		int idx;
++
++		entry = gpu_dvfs_override_get(override_idx);
++		if (!entry)
++			continue;
++
++		for (idx = 0; idx < vclk->num_rates; idx++) {
++			if (vclk->lut[idx].rate == entry->rate_khz) {
++				plans[override_idx].entry = entry;
++				plans[override_idx].index = idx;
++				break;
++			}
++		}
++	}
++
++	/* sort overrides by target index descending to keep shifts safe */
++	for (override_idx = 0; override_idx < override_count; override_idx++) {
++		size_t other;
++
++		if (!plans[override_idx].entry)
++			continue;
++
++		for (other = override_idx + 1; other < override_count; other++) {
++			if (!plans[other].entry)
++				continue;
++
++			if (plans[other].index > plans[override_idx].index) {
++				struct gpu_override_plan tmp = plans[override_idx];
++				plans[override_idx] = plans[other];
++				plans[other] = tmp;
++			}
++		}
++	}
++
++	for (override_idx = 0; override_idx < override_count; override_idx++) {
++		const struct gpu_dvfs_override_entry *entry = plans[override_idx].entry;
++		int idx = plans[override_idx].index;
++		int shift;
++
++		if (!entry)
++			continue;
++
++		if (idx > entries)
++			idx = entries;
++
++		if (idx >= entries) {
++			if (entries < vclk->num_rates) {
++				table[entries] = entry->volt_uv;
++				entries++;
++			}
++			continue;
++		}
++
++		if (entries < vclk->num_rates) {
++			for (shift = entries; shift > idx; shift--)
++				table[shift] = table[shift - 1];
++			entries++;
++		}
++
++		table[idx] = entry->volt_uv;
++	}
++
++	kfree(plans);
++
++	return entries;
+ }
+ 
+ void cal_dfs_set_volt_margin(unsigned int id, int volt)
+@@ -348,20 +536,27 @@ void cal_dfs_set_volt_margin(unsigned int id, int volt)
+ 		exynos_acpm_set_volt_margin(id, volt);
+ }
+ 
+-int cal_dfs_get_rate_asv_table(unsigned int id,
+-					struct dvfs_rate_volt *table)
++int cal_dfs_get_rate_asv_table(unsigned int id, struct dvfs_rate_volt *table)
+ {
+ 	unsigned long rate[48];
+ 	unsigned int volt[48];
+ 	int num_of_entry;
++	int asv_entries;
+ 	int idx;
+ 
+ 	num_of_entry = cal_dfs_get_rate_table(id, rate);
+-	if (num_of_entry == 0)
++	if (num_of_entry <= 0) {
+ 		return 0;
++	}
++
++	if (num_of_entry > ARRAY_SIZE(rate)) {
++		num_of_entry = ARRAY_SIZE(rate);
++	}
+ 
+-	if (num_of_entry != cal_dfs_get_asv_table(id, volt))
++	asv_entries = cal_dfs_get_asv_table(id, volt);
++	if (asv_entries != num_of_entry) {
+ 		return 0;
++	}
+ 
+ 	for (idx = 0; idx < num_of_entry; idx++) {
+ 		table[idx].rate = rate[idx];
+diff --git a/drivers/soc/samsung/cal-if/fvmap.c b/drivers/soc/samsung/cal-if/fvmap.c
+index 5937b3879..0951813b4 100644
+--- a/drivers/soc/samsung/cal-if/fvmap.c
++++ b/drivers/soc/samsung/cal-if/fvmap.c
+@@ -2,6 +2,8 @@
+ #include <linux/kernel.h>
+ #include <linux/slab.h>
+ #include <linux/io.h>
++#include <linux/errno.h>
++#include <linux/string.h>
+ #include <linux/debugfs.h>
+ #include <linux/uaccess.h>
+ #include <linux/kobject.h>
+@@ -11,6 +13,7 @@
+ #include "fvmap.h"
+ #include "cmucal.h"
+ #include "vclk.h"
++#include "g3d_dvfs_table.h"
+ #include "ra.h"
+ 
+ #define FVMAP_SIZE		(SZ_8K)
+@@ -26,6 +29,12 @@ static int init_margin_table[MAX_MARGIN_ID];
+ static int volt_offset_percent = 0;
+ static int percent_margin_table[MAX_MARGIN_ID];
+ 
++static const struct rate_volt g3d_manual_ratevolt[];
++static size_t g3d_manual_lv_count(void);
++static int patch_tables(volatile struct fvmap_header *hdr, const struct rate_volt_header *old_rv,
++			const struct dvfs_table *old_param, struct rate_volt_header *new_rv,
++			struct dvfs_table *new_param, struct vclk *vclk, size_t old_lv);
++
+ static int __init get_mif_volt(char *str)
+ {
+ 	int volt;
+@@ -469,6 +478,12 @@ void update_fvmap(int id, int rate, int volt)
+ 		if (vclk == NULL)
+ 			continue;
+ 
++		/* G3D table is overridden at init; do not reload it from SRAM */
++		if (!strcmp(vclk->name, "dvfs_g3d")) {
++			fvmap_header[i].num_of_lv = g3d_manual_lv_count();
++			continue;
++		}
++
+ 		old = _sram_base + fvmap_header[i].o_ratevolt;
+ 		new = _map_base + fvmap_header[i].o_ratevolt;
+ 
+@@ -519,6 +534,8 @@ static void fvmap_copy_from_sram(void)
+ 	unsigned int blk_idx, param_idx;
+ 	int size, margin;
+ 	int i, j, k;
++	bool is_g3d;
++	size_t old_lv;
+ 
+ 	fvmap_header = _map_base;
+ 	header = _sram_base;
+@@ -548,6 +565,12 @@ static void fvmap_copy_from_sram(void)
+ 		vclk = cmucal_get_node(ACPM_VCLK_TYPE | i);
+ 		if (vclk == NULL)
+ 			continue;
++
++		is_g3d = !strcmp(vclk->name, "dvfs_g3d");
++		old_lv = fvmap_header[i].num_of_lv;
++		if (is_g3d)
++			fvmap_header[i].num_of_lv = g3d_manual_lv_count();
++
+ 		pr_info("dvfs_type : %s - id : %x\n",
+ 			vclk->name, fvmap_header[i].dvfs_type);
+ 		pr_info("  num_of_lv      : %d\n", fvmap_header[i].num_of_lv);
+@@ -556,7 +579,7 @@ static void fvmap_copy_from_sram(void)
+ 		old = _sram_base + fvmap_header[i].o_ratevolt;
+ 		new = _map_base + fvmap_header[i].o_ratevolt;
+ 
+-		check_percent_margin(old, fvmap_header[i].num_of_lv);
++		check_percent_margin(old, old_lv);
+ 
+ 		margin = init_margin_table[vclk->margin_id];
+ 		if (margin)
+@@ -589,17 +612,17 @@ static void fvmap_copy_from_sram(void)
+ 		}
+ 
+ 		for (j = 0; j < fvmap_header[i].num_of_lv; j++) {
++			if (is_g3d) {
++				new->table[j].rate = g3d_manual_ratevolt[j].rate;
++				new->table[j].volt = g3d_manual_ratevolt[j].volt;
++			} else {
++				/* add missing mif voltages */
++				if ((strcmp(vclk->name, "dvfs_mif") == 0) && (!old->table[j].volt))
++					old->table[j].volt = 800000;
+ 
+-			/* add missing g3d voltages */
+-			if ((strcmp(vclk->name, "dvfs_g3d") == 0) && (!old->table[j].volt))
+-				old->table[j].volt = 800000;
+-
+-			/* add missing mif voltages */
+-			if ((strcmp(vclk->name, "dvfs_mif") == 0) && (!old->table[j].volt))
+-				old->table[j].volt = 800000;
+-
+-			new->table[j].rate = old->table[j].rate;
+-			new->table[j].volt = old->table[j].volt;
++				new->table[j].rate = old->table[j].rate;
++				new->table[j].volt = old->table[j].volt;
++			}
+ 			pr_info("  lv : [%7d], volt = %d uV (%d %%) \n",
+ 				new->table[j].rate, new->table[j].volt,
+ 				volt_offset_percent);
+@@ -607,6 +630,17 @@ static void fvmap_copy_from_sram(void)
+ 
+ 		old_param = _sram_base + fvmap_header[i].o_tables;
+ 		new_param = _map_base + fvmap_header[i].o_tables;
++
++		if (is_g3d) {
++			int ret;
++
++			ret = patch_tables(&fvmap_header[i], old, old_param, new, new_param, vclk,
++					   old_lv);
++			if (ret)
++				pr_err("G3D: manual override failed: %d\n", ret);
++			continue;
++		}
++
+ 		for (j = 0; j < fvmap_header[i].num_of_lv; j++) {
+ 			for (k = 0; k < fvmap_header[i].num_of_members; k++) {
+ 				param_idx = fvmap_header[i].num_of_members * j + k;
+@@ -645,3 +679,168 @@ int fvmap_init(void __iomem *sram_base)
+ 
+ 	return 0;
+ }
++
++/* S10-only: G3D manual FV map overrides */
++
++static struct vclk_lut *g3d_lut_override;
++static size_t g3d_lut_override_cap;
++
++#define G3D_MANUAL_RATE(_khz, _uv) { .rate = (_khz), .volt = (_uv) }
++
++#define G3D_MANUAL_ENTRY(rate_khz, volt_uv, pll_freq_hz, p, m, s, k, override) \
++	G3D_MANUAL_RATE(rate_khz, volt_uv),
++static const struct rate_volt g3d_manual_ratevolt[] = {
++	G3D_DVFS_TABLE_ENTRY_LIST(G3D_MANUAL_ENTRY)
++};
++#undef G3D_MANUAL_ENTRY
++
++static size_t g3d_manual_lv_count(void)
++{
++	return ARRAY_SIZE(g3d_manual_ratevolt);
++}
++
++static size_t g3d_find_closest_lv(const struct rate_volt_header *old_rv, size_t old_lv,
++				  unsigned int target_rate)
++{
++	size_t best = 0;
++	size_t j;
++	u64 best_diff = ~0ULL;
++
++	for (j = 0; j < old_lv; j++) {
++		u64 r = old_rv->table[j].rate;
++		u64 diff = (r > target_rate) ? (r - target_rate) : (target_rate - r);
++
++		if (diff < best_diff) {
++			best_diff = diff;
++			best = j;
++		}
++	}
++
++	return best;
++}
++
++static int g3d_pll_idx_for_rate(const struct vclk *vclk, size_t member_idx, unsigned int rate_khz)
++{
++	struct cmucal_pll *pll;
++	unsigned int clk_id;
++	int idx;
++
++	if (!vclk || member_idx >= vclk->num_list)
++		return -EINVAL;
++
++	clk_id = vclk->list[member_idx];
++	if (GET_TYPE(clk_id) != PLL_TYPE)
++		return -EOPNOTSUPP;
++
++	pll = cmucal_get_node(clk_id);
++	if (!pll || !pll->rate_table || !pll->rate_count)
++		return -EINVAL;
++
++	for (idx = 0; idx < pll->rate_count; idx++) {
++		if (pll->rate_table[idx].rate == rate_khz * 1000U)
++			return idx;
++	}
++
++	return -ENOENT;
++}
++
++static int g3d_ensure_lut(struct vclk *vclk, size_t manual_lv)
++{
++	size_t i;
++
++	if (!vclk || !manual_lv || !vclk->num_list)
++		return -EINVAL;
++
++	if (!g3d_lut_override || g3d_lut_override_cap < manual_lv) {
++		struct vclk_lut *new_lut;
++
++		if (g3d_lut_override) {
++			for (i = 0; i < g3d_lut_override_cap; i++)
++				kfree(g3d_lut_override[i].params);
++			kfree(g3d_lut_override);
++		}
++
++		new_lut = kcalloc(manual_lv, sizeof(*new_lut), GFP_KERNEL);
++		if (!new_lut)
++			return -ENOMEM;
++
++		g3d_lut_override = new_lut;
++		g3d_lut_override_cap = manual_lv;
++
++		for (i = 0; i < g3d_lut_override_cap; i++) {
++			new_lut[i].params = kcalloc(vclk->num_list, sizeof(int), GFP_KERNEL);
++			if (!new_lut[i].params)
++				goto err_alloc;
++		}
++	}
++
++	for (i = 0; i < g3d_lut_override_cap; i++)
++		memset(g3d_lut_override[i].params, 0, sizeof(int) * vclk->num_list);
++
++	vclk->lut = g3d_lut_override;
++	return 0;
++
++err_alloc:
++	while (i--)
++		kfree(g3d_lut_override[i].params);
++	kfree(g3d_lut_override);
++	g3d_lut_override = NULL;
++	g3d_lut_override_cap = 0;
++	return -ENOMEM;
++}
++
++static int patch_tables(volatile struct fvmap_header *hdr, const struct rate_volt_header *old_rv,
++			const struct dvfs_table *old_param, struct rate_volt_header *new_rv,
++			struct dvfs_table *new_param, struct vclk *vclk, size_t old_lv)
++{
++	size_t manual_lv = ARRAY_SIZE(g3d_manual_ratevolt);
++	size_t members = hdr->num_of_members;
++	size_t lv, k;
++
++	if (!vclk)
++		return -EINVAL;
++
++	if (g3d_ensure_lut(vclk, manual_lv))
++		return -ENOMEM;
++
++	vclk->num_rates = manual_lv;
++	vclk->max_freq = g3d_manual_ratevolt[0].rate;
++	vclk->min_freq = g3d_manual_ratevolt[manual_lv - 1].rate;
++
++	for (lv = 0; lv < manual_lv; lv++) {
++		size_t src_lv;
++		unsigned int rate = g3d_manual_ratevolt[lv].rate;
++		unsigned int volt = g3d_manual_ratevolt[lv].volt;
++
++		new_rv->table[lv].rate = rate;
++		new_rv->table[lv].volt = volt;
++		vclk->lut[lv].rate = rate;
++
++		if (lv < old_lv)
++			src_lv = g3d_find_closest_lv(old_rv, old_lv, rate);
++		else if (lv)
++			src_lv = lv - 1;
++		else
++			src_lv = 0;
++
++		for (k = 0; k < members; k++) {
++			unsigned int p;
++			int pll_param = g3d_pll_idx_for_rate(vclk, k, rate);
++
++			if (pll_param >= 0) {
++				p = pll_param;
++			} else if (lv < old_lv) {
++				p = old_param->val[src_lv * members + k];
++			} else {
++				p = new_param->val[(lv - 1) * members + k];
++			}
++
++			new_param->val[lv * members + k] = p;
++			vclk->lut[lv].params[k] = p;
++		}
++	}
++
++	hdr->num_of_lv = manual_lv;
++
++	return 0;
++}
+diff --git a/drivers/soc/samsung/cal-if/g3d_dvfs_table.h b/drivers/soc/samsung/cal-if/g3d_dvfs_table.h
+new file mode 100644
+index 000000000..cbd5a5955
+--- /dev/null
++++ b/drivers/soc/samsung/cal-if/g3d_dvfs_table.h
+@@ -0,0 +1,29 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++/* Generated by gpu-oc/select_gpu_max.py -- max 1144000 kHz */
++#ifndef __G3D_DVFS_TABLE_H__
++#define __G3D_DVFS_TABLE_H__
++
++#define G3D_DVFS_TABLE_ENTRY_LIST(X) \
++	X(1144000, 1043750, 1144000000, 4, 176, 0, 0, 1) \
++	X(1118000, 993750, 1118000000, 4, 172, 0, 0, 1) \
++	X(1092000, 937500, 1092000000, 4, 168, 0, 0, 1) \
++	X(1066000, 912500, 1066000000, 4, 164, 0, 0, 1) \
++	X(1014000, 887500, 1014000000, 4, 156, 0, 0, 1) \
++	X(962000, 862500, 962000000, 4, 148, 0, 0, 1) \
++	X(910000, 837500, 910000000, 4, 140, 0, 0, 1) \
++	X(858000, 812500, 858000000, 4, 132, 0, 0, 1) \
++	X(806000, 787500, 806000000, 4, 124, 0, 0, 1) \
++	X(754000, 768750, 754000000, 4, 116, 0, 0, 1) \
++	X(702000, 750000, 702000000, 4, 108, 0, 0, 0) \
++	X(676000, 706250, 676000000, 4, 104, 0, 0, 0) \
++	X(650000, 700000, 650000000, 4, 100, 0, 0, 0) \
++	X(598000, 681250, 598000000, 4, 184, 1, 0, 0) \
++	X(572000, 675000, 572000000, 4, 176, 1, 0, 0) \
++	X(433000, 650000, 432250000, 4, 133, 1, 0, 0) \
++	X(377000, 637500, 377000000, 4, 116, 1, 0, 0) \
++	X(325000, 612500, 325000000, 4, 100, 1, 0, 0) \
++	X(260000, 600000, 260000000, 4, 160, 2, 0, 0) \
++	X(200000, 593750, 199875000, 4, 123, 2, 0, 0) \
++	X(156000, 562500, 156000000, 4, 96, 2, 0, 0)
++
++#endif /* __G3D_DVFS_TABLE_H__ */
+diff --git a/drivers/soc/samsung/cal-if/gpu_dvfs_overrides.h b/drivers/soc/samsung/cal-if/gpu_dvfs_overrides.h
+new file mode 100644
+index 000000000..622dc382b
+--- /dev/null
++++ b/drivers/soc/samsung/cal-if/gpu_dvfs_overrides.h
+@@ -0,0 +1,79 @@
++/* SPDX-License-Identifier: GPL-2.0 */
++/*
++ * Central definition of GPU DVFS overrides for Exynos9820 based platforms.
++ *
++ * Add custom frequency/voltage pairs here and the helper routines in this
++ * header will make sure they are propagated consistently across CAL, FVMap
++ * and vclk consumers.
++ */
++
++#ifndef __GPU_DVFS_OVERRIDES_H__
++#define __GPU_DVFS_OVERRIDES_H__
++
++#include <linux/kernel.h>
++
++#include "g3d_dvfs_table.h"
++
++struct gpu_dvfs_override_entry {
++	unsigned long rate_khz;
++	unsigned int volt_uv;
++};
++
++#define G3D_OVERRIDE_ENTRY(rate_khz, volt_uv, pll_freq_hz, p, m, s, k, override) \
++	G3D_OVERRIDE_ENTRY_##override(rate_khz, volt_uv)
++#define G3D_OVERRIDE_ENTRY_1(rate_khz, volt_uv) { rate_khz, volt_uv },
++#define G3D_OVERRIDE_ENTRY_0(rate_khz, volt_uv)
++
++static const struct gpu_dvfs_override_entry gpu_dvfs_overrides[] = {
++	G3D_DVFS_TABLE_ENTRY_LIST(G3D_OVERRIDE_ENTRY)
++};
++
++#undef G3D_OVERRIDE_ENTRY_0
++#undef G3D_OVERRIDE_ENTRY_1
++#undef G3D_OVERRIDE_ENTRY
++
++static inline size_t gpu_dvfs_override_count(void)
++{
++	return ARRAY_SIZE(gpu_dvfs_overrides);
++}
++
++static inline bool gpu_dvfs_has_overrides(void)
++{
++	return gpu_dvfs_override_count() > 0;
++}
++
++static inline unsigned long gpu_dvfs_override_highest_rate(void)
++{
++	unsigned long rate = 0;
++	size_t i;
++
++	for (i = 0; i < gpu_dvfs_override_count(); i++) {
++		rate = max(rate, gpu_dvfs_overrides[i].rate_khz);
++	}
++
++	return rate;
++}
++
++static inline const struct gpu_dvfs_override_entry *
++gpu_dvfs_override_lookup(unsigned long rate_khz)
++{
++	size_t i;
++
++	for (i = 0; i < gpu_dvfs_override_count(); i++) {
++		if (gpu_dvfs_overrides[i].rate_khz == rate_khz)
++			return &gpu_dvfs_overrides[i];
++	}
++
++	return NULL;
++}
++
++static inline const struct gpu_dvfs_override_entry *
++gpu_dvfs_override_get(size_t index)
++{
++	if (index >= gpu_dvfs_override_count())
++		return NULL;
++
++	return &gpu_dvfs_overrides[index];
++}
++
++#endif /* __GPU_DVFS_OVERRIDES_H__ */
+diff --git a/drivers/soc/samsung/cal-if/vclk.c b/drivers/soc/samsung/cal-if/vclk.c
+index 813f9d9f6..e7d9cca89 100644
+--- a/drivers/soc/samsung/cal-if/vclk.c
++++ b/drivers/soc/samsung/cal-if/vclk.c
+@@ -1,3 +1,4 @@
++#include <linux/errno.h>
+ #include <linux/types.h>
+ #include <linux/kernel.h>
+ #include <linux/io.h>
+@@ -8,12 +9,17 @@
+ #include "ra.h"
+ #include "acpm_dvfs.h"
+ #include "asv.h"
++#include "gpu_dvfs_overrides.h"
+ 
+ #define ECT_DUMMY_SFR	(0xFFFFFFFF)
+ unsigned int asv_table_ver = 0;
+ unsigned int main_rev;
+ unsigned int sub_rev;
+ 
++static int vclk_pll_idx_for_rate(struct vclk *vclk, size_t member_idx, unsigned int rate_khz);
++static bool vclk_has_divider(const struct vclk *vclk);
++static void vclk_normalize_pll_params(struct vclk *vclk);
++
+ static struct vclk_lut *get_lut(struct vclk *vclk, unsigned int rate)
+ {
+ 	int i;
+@@ -146,7 +152,7 @@ static int __vclk_set_rate(unsigned int id, unsigned int rate, int cmd)
+ 	if (!vclk || !vclk->lut)
+ 		return -EVCLKINVAL;
+ 
+-	if (IS_DFS_VCLK(id) || IS_COMMON_VCLK(id))
++	if (IS_DFS_VCLK(id) || IS_COMMON_VCLK(id) || IS_ACPM_VCLK(id))
+ 		new_lut = get_lut(vclk, rate);
+ 	else
+ 		new_lut = get_lut(vclk, rate / 1000);
+@@ -418,13 +424,21 @@ unsigned int vclk_get_resume_freq(unsigned int id)
+ 
+ static int vclk_get_dfs_info(struct vclk *vclk)
+ {
+-	int i, j;
++	int i, j, k;
+ 	void *dvfs_block;
+ 	struct ect_dvfs_domain *dvfs_domain;
+ 	void *gen_block;
+ 	struct ect_gen_param_table *minmax = NULL;
+ 	unsigned int *minmax_table = NULL;
+ 	int *params, idx;
++	int original_num_rates;
++	int alloc_num_rates;
++	unsigned int original_max_rate = 0;
++	unsigned long highest_override = 0;
++	size_t override_count = 0;
++	bool is_gpu = false;
++	bool descending = false;
++	int current_num_rates;
+ 	int ret = 0;
+ 	char buf[32];
+ 
+@@ -454,6 +468,16 @@ static int vclk_get_dfs_info(struct vclk *vclk)
+ 	vclk->max_freq = dvfs_domain->max_frequency;
+ 	vclk->min_freq = dvfs_domain->min_frequency;
+ 
++	original_num_rates = vclk->num_rates;
++	alloc_num_rates = original_num_rates;
++	is_gpu = !strcmp(vclk->name, "dvfs_g3d");
++
++	if (is_gpu && gpu_dvfs_has_overrides()) {
++		override_count = gpu_dvfs_override_count();
++		if (override_count)
++			alloc_num_rates += override_count;
++	}
++
+ 	if (minmax_table != NULL) {
+ 		vclk->min_freq = minmax_table[MINMAX_MIN_FREQ] * 1000;
+ 		vclk->max_freq = minmax_table[MINMAX_MAX_FREQ] * 1000;
+@@ -464,14 +488,13 @@ static int vclk_get_dfs_info(struct vclk *vclk)
+ 	if (!vclk->list)
+ 		return -EVCLKNOMEM;
+ 
+-	vclk->lut = kzalloc(sizeof(struct vclk_lut) * vclk->num_rates,
+-			    GFP_KERNEL);
++	vclk->lut = kzalloc(sizeof(struct vclk_lut) * alloc_num_rates, GFP_KERNEL);
+ 	if (!vclk->lut) {
+ 		ret = -EVCLKNOMEM;
+ 		goto err_nomem1;
+ 	}
+ 
+-	for (i = 0; i < vclk->num_rates; i++) {
++	for (i = 0; i < original_num_rates; i++) {
+ 		vclk->lut[i].rate = dvfs_domain->list_level[i].level;
+ 		params = kcalloc(vclk->num_list, sizeof(int), GFP_KERNEL);
+ 		if (!params) {
+@@ -493,12 +516,12 @@ static int vclk_get_dfs_info(struct vclk *vclk)
+ 	vclk->resume_freq = 0;
+ 
+ 	if (minmax_table != NULL) {
+-		for (i = 0; i <  vclk->num_rates; i++) {
++		for (i = 0; i < original_num_rates; i++) {
+ 			if (vclk->lut[i].rate == minmax_table[MINMAX_BOOT_FREQ] * 1000)
+ 				vclk->boot_freq = vclk->lut[i].rate;
+ 		}
+ 
+-		for (i = 0; i < vclk->num_rates; i++) {
++		for (i = 0; i < original_num_rates; i++) {
+ 			if (vclk->lut[i].rate == minmax_table[MINMAX_RESUME_FREQ] * 1000)
+ 				vclk->resume_freq = vclk->lut[i].rate;
+ 		}
+@@ -510,7 +533,120 @@ static int vclk_get_dfs_info(struct vclk *vclk)
+ 			vclk->resume_freq = vclk->lut[dvfs_domain->resume_level_idx].rate;
+ 	}
+ 
++	current_num_rates = original_num_rates;
++
++	/* Determine original max rate and sort direction */
++	for (i = 0; i < original_num_rates; i++)
++		if (vclk->lut[i].rate > original_max_rate)
++			original_max_rate = vclk->lut[i].rate;
++
++	if (original_num_rates >= 2)
++		descending = vclk->lut[1].rate < vclk->lut[0].rate;
++
++	/* S10-only: GPU override insertion */
++	if (is_gpu && override_count) {
++		size_t override_idx;
++
++		for (override_idx = 0; override_idx < override_count; override_idx++) {
++			const struct gpu_dvfs_override_entry *entry;
++			unsigned int *override_params;
++			int insert_idx = current_num_rates;
++			int template_idx;
++			bool found = false;
++
++			entry = gpu_dvfs_override_get(override_idx);
++			if (!entry)
++				continue;
++
++			highest_override = max(highest_override, entry->rate_khz);
++
++			/* Find duplicate or insertion position */
++			for (i = 0; i < current_num_rates; i++) {
++				if (vclk->lut[i].rate == entry->rate_khz) {
++					found = true;
++					break;
++				}
++
++				if (descending) {
++					if (entry->rate_khz > vclk->lut[i].rate &&
++					    insert_idx == current_num_rates)
++						insert_idx = i;
++				} else {
++					if (entry->rate_khz < vclk->lut[i].rate &&
++					    insert_idx == current_num_rates)
++						insert_idx = i;
++				}
++			}
++
++			if (found)
++				continue;
++
++			if (insert_idx > current_num_rates)
++				insert_idx = current_num_rates;
++
++			if (!current_num_rates) {
++				ret = -EVCLKNOMEM;
++				goto err_nomem_override;
++			}
++
++			template_idx = (insert_idx < current_num_rates) ? insert_idx
++									: current_num_rates - 1;
++
++			override_params = kcalloc(vclk->num_list, sizeof(int), GFP_KERNEL);
++			if (!override_params) {
++				ret = -EVCLKNOMEM;
++				goto err_nomem_override;
++			}
++
++			memcpy(override_params, vclk->lut[template_idx].params,
++			       sizeof(int) * (size_t)vclk->num_list);
++
++			/* Patch PLL params */
++			for (k = 0; k < vclk->num_list; k++) {
++				if (IS_PLL(vclk->list[k])) {
++					int pll_idx =
++						vclk_pll_idx_for_rate(vclk, k, entry->rate_khz);
++
++					if (pll_idx >= 0)
++						override_params[k] = pll_idx;
++				}
++			}
++
++			/* Shift and insert */
++			for (k = current_num_rates; k > insert_idx; k--)
++				vclk->lut[k] = vclk->lut[k - 1];
++
++			vclk->lut[insert_idx].rate = entry->rate_khz;
++			vclk->lut[insert_idx].params = override_params;
++			current_num_rates++;
++		}
++
++		vclk->num_rates = current_num_rates;
++
++		if (highest_override && vclk->max_freq < highest_override)
++			vclk->max_freq = highest_override;
++
++		if (highest_override && vclk->boot_freq == original_max_rate)
++			vclk->boot_freq = highest_override;
++
++		if (highest_override && vclk->resume_freq == original_max_rate)
++			vclk->resume_freq = highest_override;
++
++		if (vclk->min_freq > vclk->max_freq)
++			vclk->min_freq = vclk->max_freq;
++	} else {
++		vclk->num_rates = original_num_rates;
++	}
++
++	/* Make sure PLL params reflect actual PLL table indices for this rate */
++	if (!vclk_has_divider(vclk))
++		vclk_normalize_pll_params(vclk);
++
+ 	return ret;
++
++err_nomem_override:
++	while (current_num_rates-- > 0)
++		kfree(vclk->lut[current_num_rates].params);
+ err_nomem2:
+ 	kfree(vclk->lut);
+ err_nomem1:
+@@ -682,3 +818,70 @@ int __init vclk_initialize(void)
+ 
+ 	return 0;
+ }
++
++/* S10-only: GPU override helpers */
++
++static int vclk_pll_idx_for_rate(struct vclk *vclk, size_t member_idx, unsigned int rate_khz)
++{
++	struct cmucal_pll *pll;
++	unsigned int clk_id;
++	int idx;
++
++	if (!vclk || member_idx >= vclk->num_list)
++		return -EINVAL;
++
++	clk_id = vclk->list[member_idx];
++	if (!IS_PLL(clk_id))
++		return -EOPNOTSUPP;
++
++	pll = cmucal_get_node(clk_id);
++	if (!pll || !pll->rate_table || pll->rate_count <= 0)
++		return -EINVAL;
++
++	for (idx = 0; idx < pll->rate_count; idx++) {
++		if (pll->rate_table[idx].rate / 1000 == rate_khz)
++			return idx;
++	}
++
++	return -ENOENT;
++}
++
++static bool vclk_has_divider(const struct vclk *vclk)
++{
++	int i;
++
++	if (!vclk || !vclk->list)
++		return false;
++
++	for (i = 0; i < vclk->num_list; i++) {
++		if (GET_TYPE(vclk->list[i]) == DIV_TYPE)
++			return true;
++	}
++
++	return false;
++}
++
++static void vclk_normalize_pll_params(struct vclk *vclk)
++{
++	int i, k;
++
++	if (!vclk || !vclk->lut || vclk_has_divider(vclk))
++		return;
++
++	for (i = 0; i < vclk->num_rates; i++) {
++		struct vclk_lut *lut = &vclk->lut[i];
++
++		if (!lut->params)
++			continue;
++
++		for (k = 0; k < vclk->num_list; k++) {
++			int pll_idx = vclk_pll_idx_for_rate(vclk, k, lut->rate);
++
++			if (pll_idx < 0)
++				continue;
++
++			if (lut->params[k] != pll_idx)
++				lut->params[k] = pll_idx;
++		}
++	}
++}
+diff --git a/drivers/soc/samsung/ect_parser.c b/drivers/soc/samsung/ect_parser.c
+index 7e1bef7c3..85b11efc0 100644
+--- a/drivers/soc/samsung/ect_parser.c
++++ b/drivers/soc/samsung/ect_parser.c
+@@ -10,6 +10,13 @@
+ #include <linux/file.h>
+ #include <linux/module.h>
+ #include <linux/vmalloc.h>
++#include "cal-if/g3d_dvfs_table.h"
++
++static u32 ect_g3d_max_freq_khz(void);
++static int ect_override_g3d_tables(void);
++static int ect_override_g3d_pll_table(void);
++static int ect_override_minmax_dvfs_g3d_maxfreq(u32 new_max_khz);
++
+ 
+ #define ALIGNMENT_SIZE	 4
+ 
+@@ -2604,6 +2611,10 @@ int ect_parse_binary_header(void)
+ 		}
+ 	}
+ 
++	ect_override_g3d_tables();
++	ect_override_g3d_pll_table();
++	ect_override_minmax_dvfs_g3d_maxfreq(ect_g3d_max_freq_khz());
++
+ 	ect_header_info.block_handle = ect_header;
+ 
+ 	return ret;
+@@ -2670,3 +2681,317 @@ void ect_init_map_io(void)
+ 	}
+ 	kfree(pages);
+ }
++
++/* S10-only: G3D DVFS/PLL/GEN_PARAM table overrides */
++
++#define G3D_FREQ_KHZ_ENTRY(rate_khz, volt_uv, pll_freq_hz, p, m, s, k, override) \
++	rate_khz,
++static const u32 g3d_freqs_khz[] = { G3D_DVFS_TABLE_ENTRY_LIST(G3D_FREQ_KHZ_ENTRY) };
++#undef G3D_FREQ_KHZ_ENTRY
++
++#define G3D_FREQ_MHZ_ENTRY(rate_khz, volt_uv, pll_freq_hz, p, m, s, k, override) \
++	((rate_khz) / 1000),
++static const int32_t g3d_freqs_mhz[] = { G3D_DVFS_TABLE_ENTRY_LIST(G3D_FREQ_MHZ_ENTRY) };
++#undef G3D_FREQ_MHZ_ENTRY
++
++#define G3D_PLL_ENTRY(rate_khz, volt_uv, pll_freq_hz, p, m, s, k, override) \
++	{ (pll_freq_hz), (p), (m), (s), (k) },
++static const struct ect_pll_frequency g3d_pll_freqs[] = {
++	G3D_DVFS_TABLE_ENTRY_LIST(G3D_PLL_ENTRY)
++};
++#undef G3D_PLL_ENTRY
++
++static u32 ect_g3d_max_freq_khz(void)
++{
++	return g3d_freqs_khz[0];
++}
++
++static int ect_override_g3d_tables(void)
++{
++	void *dvfs_blk, *asv_blk, *gen_blk;
++	struct ect_dvfs_domain *dvfs;
++	struct ect_voltage_domain *asv;
++	struct ect_gen_param_table *margin_tbl;
++	int old_levels;
++	const int new_levels = ARRAY_SIZE(g3d_freqs_khz);
++
++	/* --- DVFS domain holen --- */
++	dvfs_blk = ect_get_block(BLOCK_DVFS);
++	if (!dvfs_blk)
++		return -ENODEV;
++
++	dvfs = ect_dvfs_get_domain(dvfs_blk, "dvfs_g3d");
++	if (!dvfs)
++		return -ENODEV;
++
++	old_levels = dvfs->num_of_level;
++
++	if (old_levels < new_levels) {
++		/* list_level neu */
++		{
++			void *new_list_level;
++			u32 *p;
++			int i;
++			const size_t stride_u32 = sizeof(struct ect_dvfs_level) / sizeof(u32);
++
++			new_list_level = kzalloc(sizeof(struct ect_dvfs_level) * new_levels, GFP_KERNEL);
++			if (!new_list_level)
++				return -ENOMEM;
++
++			p = (u32 *)new_list_level;
++
++			for (i = 0; i < new_levels; i++) {
++				p[i * stride_u32 + 0] = g3d_freqs_khz[i]; /* freq kHz */
++				p[i * stride_u32 + 1] = 1; /* enable */
++			}
++
++			dvfs->list_level = new_list_level;
++		}
++
++		/* list_dvfs_value neu (Index-Mapping pro Clock) */
++		{
++			u32 *new_map;
++			int c, i;
++			const int clocks = dvfs->num_of_clock;
++
++			new_map = kzalloc(sizeof(u32) * clocks * new_levels, GFP_KERNEL);
++			if (!new_map)
++				return -ENOMEM;
++
++			for (c = 0; c < clocks; c++) {
++				for (i = 0; i < new_levels; i++)
++					new_map[c * new_levels + i] = (u32)i;
++			}
++
++			dvfs->list_dvfs_value = new_map;
++		}
++
++		dvfs->num_of_level = new_levels;
++		dvfs->max_frequency = g3d_freqs_khz[0];
++		dvfs->min_frequency = g3d_freqs_khz[new_levels - 1];
++	}
++
++	/* --- ASV domain holen --- */
++	asv_blk = ect_get_block(BLOCK_ASV);
++	if (!asv_blk)
++		return -ENODEV;
++
++	asv = ect_asv_get_domain(asv_blk, "dvfs_g3d");
++	if (!asv)
++		return -ENODEV;
++
++	old_levels = asv->num_of_level;
++
++	if (old_levels < new_levels) {
++		const int delta = new_levels - old_levels;
++		const int g = asv->num_of_group;
++		int t;
++
++		/* 1) level_list (MHz) neu */
++		{
++			int32_t *new_level_list;
++
++			new_level_list = kzalloc(sizeof(int32_t) * new_levels, GFP_KERNEL);
++			if (!new_level_list)
++				return -ENOMEM;
++
++			memcpy(new_level_list, g3d_freqs_mhz, sizeof(g3d_freqs_mhz));
++			asv->level_list = new_level_list;
++		}
++
++		/*
++		 * 2) jede TABLE VERSION aufblasen:
++		 * neue Top-Rows = Kopie der alten Top-Row (konservativ)
++		 * alte Rows werden um delta nach unten geschoben
++		 */
++		for (t = 0; t < asv->num_of_table; t++) {
++			struct ect_voltage_table *tbl = &asv->table_list[t];
++
++			/* level_en erweitern (wenn vorhanden) */
++			if (tbl->level_en) {
++				int32_t *old_en = (int32_t *)tbl->level_en;
++				int32_t *new_en = kzalloc(sizeof(int32_t) * new_levels, GFP_KERNEL);
++				int r;
++
++				if (!new_en)
++					return -ENOMEM;
++
++				for (r = 0; r < delta; r++)
++					new_en[r] = old_en[0];
++
++				memcpy(&new_en[delta], old_en, sizeof(int32_t) * old_levels);
++				tbl->level_en = new_en;
++			}
++
++			/* parser_version>=3: voltages_step (u8) */
++			if (tbl->voltages_step) {
++				u8 *old = (u8 *)tbl->voltages_step;
++				u8 *neu = kzalloc(sizeof(u8) * g * new_levels, GFP_KERNEL);
++				int r;
++
++				if (!neu)
++					return -ENOMEM;
++
++				/* neue Top-Rows (0..delta-1) = alte Row0 */
++				for (r = 0; r < delta; r++)
++					memcpy(&neu[g * r], &old[0], g * sizeof(u8));
++
++				/* alte Rows nach unten schieben */
++				memcpy(&neu[g * delta], &old[0], g * old_levels * sizeof(u8));
++
++				tbl->voltages_step = neu;
++			} else if (tbl->voltages) {
++				/* parser_version<3: voltages (int32 uV) */
++				int32_t *old = (int32_t *)tbl->voltages;
++				int32_t *neu = kzalloc(sizeof(int32_t) * g * new_levels, GFP_KERNEL);
++				int r;
++
++				if (!neu)
++					return -ENOMEM;
++
++				for (r = 0; r < delta; r++)
++					memcpy(&neu[g * r], &old[0], g * sizeof(int32_t));
++
++				memcpy(&neu[g * delta], &old[0], g * old_levels * sizeof(int32_t));
++
++				tbl->voltages = neu;
++			} else {
++				pr_warn("[ECT] g3d override: ASV table %d has no voltage data\n", t);
++			}
++		}
++
++		asv->num_of_level = new_levels;
++	}
++
++	/* --- GEN_PARAM: G3D_DD_margin aufblasen (auf new_levels) --- */
++	gen_blk = ect_get_block(BLOCK_GEN_PARAM);
++	if (!gen_blk)
++		return 0; /* nicht fatal */
++
++	margin_tbl = ect_gen_param_get_table(gen_blk, "G3D_DD_margin");
++	if (margin_tbl) {
++		const int cols = margin_tbl->num_of_col;
++		const int rows = margin_tbl->num_of_row;
++
++		if (cols == 2 && rows > 0 && rows < new_levels && margin_tbl->parameter) {
++			int32_t *oldp = (int32_t *)margin_tbl->parameter;
++			int32_t *newp = kzalloc(sizeof(int32_t) * cols * new_levels, GFP_KERNEL);
++			const int delta = new_levels - rows;
++			int i;
++			int32_t top_margin = oldp[1];
++
++			if (!newp)
++				return -ENOMEM;
++
++			if (top_margin == 0)
++				top_margin = 12500;
++
++			/* neue Top-Rows: konservativ gleicher Margin wie alte Top-Row */
++			for (i = 0; i < delta; i++) {
++				newp[i * 2 + 0] = i;
++				newp[i * 2 + 1] = top_margin;
++			}
++
++			/*
++			 * alte Rows nach unten schieben, Margin aus alter 2. Spalte
++			 * uebernehmen
++			 */
++			for (i = 0; i < rows; i++) {
++				newp[(i + delta) * 2 + 0] = i + delta;
++				newp[(i + delta) * 2 + 1] = oldp[i * 2 + 1];
++			}
++
++			margin_tbl->parameter = newp;
++			margin_tbl->num_of_row = new_levels;
++		}
++	}
++
++	return 0;
++}
++
++static int ect_override_g3d_pll_table(void)
++{
++	void *pll_blk;
++	struct ect_pll *pll;
++	struct ect_pll_frequency *new_list;
++	static struct ect_pll_frequency *override_list;
++
++	pll_blk = ect_get_block(BLOCK_PLL);
++	if (!pll_blk)
++		return -ENODEV;
++
++	pll = ect_pll_get_pll(pll_blk, "PLL_G3D");
++	if (!pll)
++		return -ENODEV;
++
++	if (pll->num_of_frequency == ARRAY_SIZE(g3d_pll_freqs) && pll->frequency_list &&
++	    !memcmp(pll->frequency_list, g3d_pll_freqs, sizeof(g3d_pll_freqs))) {
++		return 0;
++	}
++
++	new_list = kmemdup(g3d_pll_freqs, sizeof(g3d_pll_freqs), GFP_KERNEL);
++	if (!new_list)
++		return -ENOMEM;
++
++	kfree(override_list);
++	override_list = new_list;
++
++	pll->frequency_list = override_list;
++	pll->num_of_frequency = ARRAY_SIZE(g3d_pll_freqs);
++
++	return 0;
++}
++
++static int ect_override_minmax_dvfs_g3d_maxfreq(u32 new_max_khz)
++{
++	void *gen_blk;
++	struct ect_gen_param_table *minmax;
++	u32 *oldp, *newp;
++	int rows, cols, i;
++
++	/* Keep allocated override alive */
++	static u32 *override_minmax;
++	static size_t override_minmax_bytes;
++
++	gen_blk = ect_get_block(BLOCK_GEN_PARAM);
++	if (!gen_blk) {
++		pr_warn("[ECT] minmax override: GEN_PARAM block missing\n");
++		return -ENODEV;
++	}
++
++	minmax = ect_gen_param_get_table(gen_blk, "MINMAX_dvfs_g3d");
++	if (!minmax || !minmax->parameter) {
++		pr_warn("[ECT] minmax override: table MINMAX_dvfs_g3d missing\n");
++		return -ENODEV;
++	}
++
++	rows = minmax->num_of_row;
++	cols = minmax->num_of_col;
++
++	if (rows <= 0 || rows > 1024 || cols <= MINMAX_MAX_FREQ || cols > 64) {
++		pr_err("[ECT] minmax override: suspicious shape rows=%d cols=%d\n", rows, cols);
++		return -EINVAL;
++	}
++
++	oldp = (u32 *)minmax->parameter;
++
++	/* clone current table */
++	override_minmax_bytes = (size_t)rows * (size_t)cols * sizeof(u32);
++	newp = kmemdup(oldp, override_minmax_bytes, GFP_KERNEL);
++	if (!newp)
++		return -ENOMEM;
++
++	/* replace previous override buffer */
++	kfree(override_minmax);
++	override_minmax = newp;
++
++	/* Force MAX freq column for every row */
++	for (i = 0; i < rows; i++) {
++		u32 *rowp = &override_minmax[i * cols];
++		rowp[MINMAX_MAX_FREQ] = new_max_khz;
++	}
++
++	minmax->parameter = override_minmax;
++
++	return 0;
++}
+diff --git a/gpu-oc/select_gpu_max.py b/gpu-oc/select_gpu_max.py
+new file mode 100644
+index 000000000..13c3bd2ad
+--- /dev/null
++++ b/gpu-oc/select_gpu_max.py
+@@ -0,0 +1,80 @@
++#!/usr/bin/env python3
++"""Generate the Exynos9820/9825 G3D (Mali-G76) table up to a chosen max clock.
++
++usage: select_gpu_max.py <max_khz>     (run from the kernel source root)
++
++Rewrites:
++  drivers/soc/samsung/cal-if/g3d_dvfs_table.h   (rate/volt/PLL levels)
++  arch/arm64/boot/dts/samsung/exynos9820-mali.dtsi
++  arch/arm64/boot/dts/samsung/exynos9820-mali_rev2.dtsi
++  arch/arm64/boot/dts/exynos/exynos9820-mali_common.dtsi
++     (gpu_dvfs_table, gpu_dvfs_table_size, gpu_max_clock, gpu_max_clock_limit)
++Level values (volt, PLL P/M/S) follow Creeeeger/9820_kernel's tested table.
++PLL: f = 26 MHz * M / P / 2^S.
++"""
++import re, sys
++
++# rate_khz, volt_uv, p, m, s, override, dt: down, up, stay, mif, little, middle, big
++T = [
++ (1144000,1043750,4,176,0,1, 85,99,8,2093000,1456000,0,1820000),
++ (1118000, 993750,4,172,0,1, 85,98,8,2093000,1456000,0,1820000),
++ (1092000, 937500,4,168,0,1, 83,96,8,2093000,1456000,0,1820000),
++ (1066000, 912500,4,164,0,1, 81,94,8,2093000,1456000,0,1820000),
++ (1014000, 887500,4,156,0,1, 79,92,8,2093000,1456000,0,1820000),
++ ( 962000, 862500,4,148,0,1, 77,90,8,2093000,1456000,0,1820000),
++ ( 910000, 837500,4,140,0,1, 75,88,8,2093000,1456000,0,1820000),
++ ( 858000, 812500,4,132,0,1, 72,86,8,2093000,1456000,0,1820000),
++ ( 806000, 787500,4,124,0,1, 70,84,8,2093000,1456000,0,1820000),
++ ( 754000, 768750,4,116,0,1, 68,82,7,2093000,1456000,0,1820000),
++ ( 702000, 750000,4,108,0,0, 66,80,7,2093000,1456000,0,1820000),
++ ( 676000, 706250,4,104,0,0, 64,78,6,2093000,1456000,0,2080000),
++ ( 650000, 700000,4,100,0,0, 62,76,6,2093000,1456000,0,2080000),
++ ( 598000, 681250,4,184,1,0, 60,74,5,2093000,1456000,0,2080000),
++ ( 572000, 675000,4,176,1,0, 58,72,5,1794000,      0,0,      0),
++ ( 433000, 650000,4,133,1,0, 50,70,3,1352000,      0,0,      0),
++ ( 377000, 637500,4,116,1,0, 48,68,3,1352000,      0,0,      0),
++ ( 325000, 612500,4,100,1,0, 46,66,3,1014000,      0,0,      0),
++ ( 260000, 600000,4,160,2,0, 42,62,2, 676000,      0,0,      0),
++ ( 200000, 593750,4,123,2,0, 38,58,2, 676000,      0,0,      0),
++ ( 156000, 562500,4, 96,2,0, 34,54,2, 676000,      0,0,      0),
++]
++# exact PLL output (Hz) as in the reference table
++PLL_HZ = {433000:432250000, 200000:199875000}
++
++def main():
++    mx = int(sys.argv[1])
++    rows = [r for r in T if r[0] <= mx]
++    if not rows or rows[0][0] != mx:
++        sys.exit("max must be one of: " + " ".join(str(r[0]) for r in T))
++
++    # ---- header
++    out = ["/* SPDX-License-Identifier: GPL-2.0 */",
++           "/* Generated by gpu-oc/select_gpu_max.py -- max %d kHz */" % mx,
++           "#ifndef __G3D_DVFS_TABLE_H__", "#define __G3D_DVFS_TABLE_H__", "",
++           "#define G3D_DVFS_TABLE_ENTRY_LIST(X) \\"]
++    lines = []
++    for r in rows:
++        hz = PLL_HZ.get(r[0], r[0]*1000)
++        lines.append("\tX(%d, %d, %d, %d, %d, %d, 0, %d)" % (r[0], r[1], hz, r[2], r[3], r[4], r[5]))
++    out.append(" \\\n".join(lines))
++    out += ["", "#endif /* __G3D_DVFS_TABLE_H__ */", ""]
++    open("drivers/soc/samsung/cal-if/g3d_dvfs_table.h", "w").write("\n".join(out))
++
++    # ---- device tree
++    body = []
++    for r in rows:
++        body.append("\t%8d %5d %4d %3d %8d %8d %8d %8d" % (r[0], r[6], r[7], r[8], r[9], r[10], r[11], r[12]))
++    table = "gpu_dvfs_table = <\n" + "\n".join(body) + " >;"
++    size = "gpu_dvfs_table_size = <%d 8>;" % len(rows)
++    for f in ("arch/arm64/boot/dts/samsung/exynos9820-mali.dtsi",
++              "arch/arm64/boot/dts/samsung/exynos9820-mali_rev2.dtsi",
++              "arch/arm64/boot/dts/exynos/exynos9820-mali_common.dtsi"):
++        s = open(f).read()
++        s, n1 = re.subn(r"gpu_dvfs_table_size\s*=\s*<[^>]*>;", size, s)
++        s, n2 = re.subn(r"gpu_dvfs_table\s*=\s*<[^>]*>;", lambda m: table, s)
++        s, n3 = re.subn(r"(gpu_max_clock(?:_limit)?)\s*=\s*<\d+>;", lambda m: "%s = <%d>;" % (m.group(1), mx), s)
++        assert n1 == 1 and n2 == 1 and n3 == 2, (f, n1, n2, n3)
++        open(f, "w").write(s)
++    print("GPU table: %d levels, max %d kHz" % (len(rows), mx))
++
++main()
